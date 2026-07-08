@@ -1,0 +1,676 @@
+<title>AI마음돌봄 보호자 앱 아이디어 </title>
+<style>
+:root{
+  --bg:#F3F4EF;
+  --surface:#FFFFFF;
+  --ink:#23261F;
+  --muted:#666B5C;
+  --accent:#3D6E5C;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E1EBE4;
+  --line:#DBDCD0;
+  --line-strong:#C7C9BA;
+  --good:#2E7D4F;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15170F; --surface:#1B1E15; --ink:#EBECE3; --muted:#9CA48F;
+    --accent:#7FBFA0; --accent-ink:#10140F; --accent-soft:#25332A;
+    --line:#2C2F24; --line-strong:#3A3D30; --good:#7FBFA0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15170F; --surface:#1B1E15; --ink:#EBECE3; --muted:#9CA48F;
+  --accent:#7FBFA0; --accent-ink:#10140F; --accent-soft:#25332A;
+  --line:#2C2F24; --line-strong:#3A3D30; --good:#7FBFA0;
+}
+:root[data-theme="light"]{
+  --bg:#F3F4EF; --surface:#FFFFFF; --ink:#23261F; --muted:#666B5C;
+  --accent:#3D6E5C; --accent-ink:#FFFFFF; --accent-soft:#E1EBE4;
+  --line:#DBDCD0; --line-strong:#C7C9BA; --good:#2E7D4F;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.page{ max-width:1180px; margin:0 auto; padding:56px 28px 100px; }
+
+/* masthead */
+.masthead{ display:flex; flex-direction:column; gap:12px; padding-bottom:28px; border-bottom:1px solid var(--line-strong); margin-bottom:28px; }
+.eyebrow{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent); font-weight:600;
+}
+h1{ font-size:clamp(26px,3.4vw,38px); margin:0; font-weight:700; letter-spacing:-0.01em; text-wrap:balance; }
+.dek{ color:var(--muted); font-size:15.5px; max-width:680px; margin:0; }
+
+/* section nav */
+.section-nav{
+  display:flex; gap:10px; flex-wrap:wrap; margin-bottom:56px;
+}
+.section-nav a{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; letter-spacing:.03em;
+  color:var(--muted); text-decoration:none; background:var(--surface); border:1px solid var(--line);
+  padding:7px 14px; border-radius:999px;
+}
+.section-nav a:hover{ border-color:var(--accent); color:var(--accent); }
+
+section{ margin-bottom:72px; scroll-margin-top:24px; }
+.section-head{ margin-bottom:24px; max-width:720px; }
+.section-num{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent); font-weight:700; display:block; margin-bottom:8px;
+}
+.section-title{ font-size:22px; font-weight:700; margin:0 0 10px; text-wrap:balance; }
+.section-sub{ font-size:14.5px; color:var(--muted); margin:0; }
+
+/* --- section 01: table (reused) --- */
+.legend{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.legend-chip{
+  display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line);
+  border-radius:6px; padding:7px 12px; font-size:13px; color:var(--muted);
+}
+.legend-chip b{ color:var(--ink); font-weight:600; }
+.table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+table{ border-collapse:collapse; width:100%; min-width:920px; }
+thead th{
+  position:sticky; top:0; background:var(--accent); color:var(--accent-ink); text-align:left;
+  font-size:12.5px; letter-spacing:.03em; text-transform:uppercase; font-weight:600; padding:12px 16px; white-space:nowrap;
+}
+tbody td{ padding:14px 16px; border-top:1px solid var(--line); font-size:13.8px; vertical-align:top; }
+tbody tr.group-row td{
+  background:var(--accent-soft); font-weight:700; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--accent); padding:9px 16px; border-top:1px solid var(--line-strong);
+}
+td.svc{ font-weight:700; white-space:nowrap; color:var(--ink); }
+td.svc span{ display:block; font-weight:400; font-size:12px; color:var(--muted); margin-top:2px; }
+.self-tag{
+  display:inline-block; font-size:10.5px; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  padding:1px 7px; border-radius:999px; margin-left:7px; vertical-align:middle;
+}
+td.company{ white-space:nowrap; color:var(--muted); }
+td.body-text{ max-width:260px; color:var(--ink); }
+tbody tr:not(.group-row):hover td{ background:var(--accent-soft); }
+
+.insight{
+  margin-top:28px; padding:24px 26px; background:var(--surface); border:1px solid var(--line);
+  border-left:3px solid var(--accent); border-radius:8px;
+}
+.insight h3{ margin:0 0 12px; font-size:16px; font-weight:700; }
+.insight ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; }
+.insight li{ font-size:14px; color:var(--ink); }
+.insight li b{ color:var(--accent); }
+
+/* --- section 02: prototype (phone chrome adaptive, app-ui fixed) --- */
+.stage{ display:flex; flex-wrap:wrap; gap:56px; align-items:flex-start; }
+.frame-block{ display:flex; flex-direction:column; gap:16px; align-items:center; }
+.frame-label{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--muted);
+}
+.phone{
+  width:286px; border-radius:40px; background:var(--surface); border:1px solid var(--line-strong);
+  box-shadow:0 24px 48px -24px rgba(20,20,20,.35); padding:14px;
+}
+.phone-notch{ width:90px; height:20px; background:var(--ink); opacity:.12; border-radius:0 0 14px 14px; margin:0 auto 8px; }
+.screen{ border-radius:26px; overflow:hidden; position:relative; height:560px; }
+
+.app-ui{
+  --a-bg:#FDF3ED; --a-surface:#FFFFFF; --a-ink:#2B211D; --a-muted:#8A7A72;
+  --a-accent:#E14F71; --a-accent-soft:#FBE3E8; --a-line:#F0DFD3;
+  --a-good:#2E8B5F; --a-good-soft:#E1F0E7; --a-warn:#C2410C; --a-warn-soft:#FBE7DC;
+  background:var(--a-bg); color:var(--a-ink); height:100%; width:100%; font-size:14px;
+  display:flex; flex-direction:column;
+}
+.statusbar{
+  display:flex; justify-content:space-between; align-items:center; padding:10px 18px 4px;
+  font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--a-ink);
+}
+.ob-body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:22px 26px; text-align:center; gap:18px; }
+.ob-icon{ width:64px; height:64px; }
+.ob-title{ font-size:18px; font-weight:700; line-height:1.4; text-wrap:balance; }
+.ob-sub{ font-size:13px; color:var(--a-muted); line-height:1.65; max-width:220px; }
+.ob-card{
+  width:100%; max-width:230px; background:var(--a-surface); border:1px solid var(--a-line);
+  border-radius:14px; padding:14px; text-align:left; font-size:12.5px; color:var(--a-ink);
+  box-shadow:0 8px 20px -14px rgba(0,0,0,.3);
+}
+.ob-card .tag{
+  display:inline-block; font-size:10.5px; font-weight:700; color:var(--a-accent);
+  background:var(--a-accent-soft); padding:2px 8px; border-radius:999px; margin-bottom:8px;
+}
+.dots{ display:flex; gap:7px; }
+.dot{ width:7px; height:7px; border-radius:50%; background:var(--a-line); cursor:pointer; border:none; padding:0; }
+.dot.active{ background:var(--a-accent); width:18px; border-radius:4px; }
+.ob-nav{ display:flex; justify-content:space-between; align-items:center; padding:0 22px 24px; }
+.ob-btn{
+  font-family:inherit; font-size:13px; font-weight:600; border:none; cursor:pointer;
+  background:var(--a-accent); color:#fff; padding:10px 18px; border-radius:10px;
+}
+.ob-skip{ background:none; color:var(--a-muted); font-family:inherit; font-size:13px; border:none; cursor:pointer; padding:10px 4px; }
+
+.dash{ flex:1; overflow-y:auto; padding:6px 16px 20px; display:flex; flex-direction:column; gap:14px; }
+.dash-top{ display:flex; align-items:center; gap:10px; padding:8px 2px 4px; }
+.avatar{
+  width:40px; height:40px; border-radius:50%; background:var(--a-accent-soft);
+  display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--a-accent); font-size:15px;
+}
+.dash-name{ font-weight:700; font-size:15px; }
+.dash-sub{ font-size:11.5px; color:var(--a-muted); }
+.status-pill{
+  margin-left:auto; display:flex; align-items:center; gap:5px; background:var(--a-good-soft); color:var(--a-good);
+  font-weight:700; font-size:11.5px; padding:5px 10px; border-radius:999px; white-space:nowrap;
+}
+.status-pill::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--a-good); }
+.card{ background:var(--a-surface); border:1px solid var(--a-line); border-radius:14px; padding:14px; }
+.card-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+.card-title{ font-size:13px; font-weight:700; }
+.card-meta{ font-size:11px; color:var(--a-muted); font-variant-numeric:tabular-nums; }
+.card-body{ font-size:12.5px; color:var(--a-ink); line-height:1.6; }
+.emo-tag{
+  display:inline-block; margin-top:8px; font-size:10.5px; font-weight:600; color:var(--a-muted);
+  background:var(--a-bg); border:1px solid var(--a-line); padding:2px 8px; border-radius:999px;
+}
+.chart-wrap{ position:relative; }
+.chart-caption{ font-size:11.5px; color:var(--a-muted); margin-top:8px; line-height:1.6; }
+.chart-caption b{ color:var(--a-warn); }
+.tooltip{
+  position:absolute; pointer-events:none; opacity:0; transition:opacity .12s; background:var(--a-ink); color:#fff;
+  font-size:10.5px; font-weight:600; padding:5px 8px; border-radius:7px; transform:translate(-50%,-120%);
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.tooltip.show{ opacity:1; }
+.hist-row{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--a-line); }
+.hist-row:first-child{ border-top:none; }
+.hist-date{ font-size:11px; color:var(--a-muted); white-space:nowrap; font-variant-numeric:tabular-nums; width:52px; flex:none; }
+.hist-text{ font-size:12px; color:var(--a-ink); }
+.cta-row{ display:flex; gap:8px; margin-top:2px; }
+.cta{
+  flex:1; text-align:center; font-family:inherit; font-size:12px; font-weight:700; padding:11px 8px;
+  border-radius:10px; border:1px solid var(--a-line); background:var(--a-surface); color:var(--a-ink); cursor:pointer;
+}
+.cta.primary{ background:var(--a-accent); border-color:var(--a-accent); color:#fff; }
+
+.notes{ display:flex; flex-direction:column; gap:20px; max-width:300px; padding-top:8px; }
+.note{ display:flex; gap:12px; }
+.note-num{
+  flex:none; width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+  font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+}
+.note-body{ font-size:13.5px; color:var(--ink); }
+.note-body span{ display:block; color:var(--muted); font-size:12.5px; margin-top:3px; }
+
+/* --- section 03: impact --- */
+.impact-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; }
+.impact-card{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+.impact-card .num{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; font-weight:700; color:var(--accent);
+  letter-spacing:.04em; display:block; margin-bottom:8px;
+}
+.impact-card h4{ margin:0 0 8px; font-size:15px; font-weight:700; }
+.impact-card p{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.65; }
+.measure-box{
+  background:var(--accent-soft); border-radius:10px; padding:22px 24px; display:flex; flex-direction:column; gap:8px;
+}
+.measure-box .tag{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; font-weight:700; color:var(--accent);
+  text-transform:uppercase; letter-spacing:.06em;
+}
+.measure-box p{ margin:0; font-size:14px; color:var(--ink); line-height:1.7; }
+.measure-box b{ color:var(--accent); }
+
+/* --- section 04: roadmap --- */
+.roadmap{ display:flex; flex-direction:column; margin-bottom:24px; }
+.road-step{ display:flex; gap:18px; padding-bottom:26px; position:relative; }
+.road-step:not(:last-child)::before{
+  content:''; position:absolute; left:13px; top:30px; bottom:0; width:2px; background:var(--line-strong);
+}
+.road-dot{
+  width:28px; height:28px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex:none;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+}
+.road-body{ flex:1; padding-top:2px; }
+.road-phase{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); font-weight:600; display:block; margin-bottom:4px;
+}
+.road-title{ font-size:15.5px; font-weight:700; margin-bottom:5px; }
+.road-desc{ font-size:13.5px; color:var(--muted); line-height:1.65; max-width:600px; }
+.diff-box{
+  background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:22px 24px;
+}
+.diff-box .tag{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; font-weight:700; color:var(--accent);
+  text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:8px;
+}
+.diff-box p{ margin:0; font-size:14px; color:var(--ink); line-height:1.75; }
+.diff-box b{ color:var(--accent); }
+
+footer{ margin-top:8px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+
+<div class="page">
+  <div class="masthead">
+    <span class="eyebrow">Product concept · AI마음돌봄 보호자 앱</span>
+    <h1>보호자 전용 앱이 있으면 어떨까</h1>
+    <p class="dek">AI마음돌봄은 어르신 접근성을 위해 전화 기반으로 설계됐습니다. 보호자용 앱 서비스가 있으면 어떨까 고민하며 국내 경쟁 서비스 10곳을 조사했고, 보호자 앱 프로토타입을 만든 뒤, 기대 효과와 검증 방법을 정리했습니다.</p>
+  </div>
+
+  <div class="section-nav">
+    <a href="#sec-research">01 · 경쟁 서비스 지형도</a>
+    <a href="#sec-prototype">02 · 제안 프로토타입</a>
+    <a href="#sec-impact">03 · 기대 효과</a>
+    <a href="#sec-roadmap">04 · 로드맵</a>
+  </div>
+
+  <section id="sec-research">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">국내 AI 시니어 돌봄 서비스 지형도</h2>
+      <p class="section-sub">전화·앱·로봇, 세 가지 제공 방식으로 나눠 10곳을 조사하고 케어링 서비스와 비교했습니다.</p>
+    </div>
+
+    <div class="legend">
+      <span class="legend-chip">전체 조사 대상 <b>10</b></span>
+      <span class="legend-chip">전화통화형 <b>3</b></span>
+      <span class="legend-chip">앱 설치형 <b>6</b></span>
+      <span class="legend-chip">로봇·스피커형 <b>2</b></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>서비스</th><th>제공 업체</th><th>사업 및 방향</th><th>특징</th><th>중점 기능</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="5">전화통화 기반 — 본인용 앱 없음</td></tr>
+          <tr>
+            <td class="svc">AI마음돌봄<span class="self-tag">자사 비교</span><span>케어링</span></td>
+            <td class="company">케어링(주)</td>
+            <td class="body-text"><b>방문요양·주간보호 100% 직영이 본업(국내 1위)</b>. 시니어하우징 '케어링스테이'로 수직 확장 중이며 AI마음돌봄은 오프라인 케어에 얹는 신규 채널.</td>
+            <td class="body-text">7년 요양 현장 노하우를 반영한 회상요법·동기강화상담 설계. 일레븐랩스와 음성 고도화 협업 중. <b>요양산업이라는 본질에 가장 충실.</b></td>
+            <td class="body-text">AI 전화 대화 → 편지형 리포트를 보호자에 전달. 본인용 앱 없음.</td>
+          </tr>
+          <tr>
+            <td class="svc">클로바 케어콜</td>
+            <td class="company">네이버클라우드</td>
+            <td class="body-text">하이퍼클로바 기술을 지자체 대상 B2G SaaS로 공급, <b>초대규모 AI의 공공복지 응용 사례로 포지셔닝.</b></td>
+            <td class="body-text"><b>전국 128개+ 지자체 도입, 이용자 약 3만 명, 응답률 96%.</b> 과거 대화를 기억하는 '기억하기' 기능.</td>
+            <td class="body-text">정기 안부전화 + 이상징후 모니터링, 지자체 담당자에게 리포트 제공.</td>
+          </tr>
+          <tr>
+            <td class="svc">AI 노인말벗서비스</td>
+            <td class="company">경기도(경기도사회서비스원)<br>+ 클로바케어콜 위탁</td>
+            <td class="body-text">공공 복지정책. 돌봄 사각지대 예방이 목적이며 이용자 부담은 없음.<b>무료 공공 복지 서비스. </b></td>
+            <td class="body-text">만 65세 이상 도내 거주자면 누구나 신청 가능.</td>
+            <td class="body-text">주 1회, 약 3분간 AI 안부전화.</td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">앱 설치 기반</td></tr>
+          <tr>
+            <td class="svc">와플랫</td>
+            <td class="company">NHN (자회사 Waplat)</td>
+            <td class="body-text">B2G 중심에서 최근 헬스맥스와 제휴해 구강 모니터링 등 ,<b>스마트홈 돌봄으로 확장 중. 38개+ 지자체 협약.</b></td>
+            <td class="body-text"><b>노인 특화 LLM 탑재. 실증 사용률 98%로 매우 높은 채택률.</b></td>
+            <td class="body-text">앱 설치 + 주 1회 AI콜로 7대 위험요소 점검. 안부·건강·여가 4영역 케어.</td>
+          </tr>
+          <tr>
+            <td class="svc">다솜<span>다솜M / B / K</span></td>
+            <td class="company">원더풀플랫폼</td>
+            <td class="body-text"><b>로봇+앱 결합형 B2C 구독·판매 모델(자녀가 구매). KT 돌봄로봇 '다솜이'로도 유통.</b></td>
+            <td class="body-text">챗GPT 탑재 로봇. 감정·수면 상태를 데이터로 축적해 보호자에게 노출.</td>
+            <td class="body-text">로봇(대화·인지훈련·응급콜) + 보호자앱(영상통화·복약알림·모니터링).</td>
+          </tr>
+          <tr>
+            <td class="svc">벨루케어<span>AI가족안부전화</span></td>
+            <td class="company">위식스(Weseeks)</td>
+            <td class="body-text">데이터 기반 예방적 안전관리로 포지셔닝. 국내 AI 돌봄 시장 성장률(전년 38%)을 근거로 마케팅.</td>
+            <td class="body-text"><b>"통화 횟수보다 생활 리듬"이 핵심 차별점, 응답 시간대 표준편차를 지표화.</b> 547명·7,613통화 로그 분석 공개.</td>
+            <td class="body-text">스케줄 기반 AI콜(복약·식사 확인) + 보호자앱 리포트 + SOS + 건강 콘텐츠.</td>
+          </tr>
+          <tr>
+            <td class="svc">행복커넥트</td>
+            <td class="company">사회적기업 행복커넥트<br>(SKT 협업)</td>
+            <td class="body-text"><b>민관협력 중심(120여 지자체·160여 기관). 최근 케어닥과 협력해 방문요양과 결합 추진.</b></td>
+            <td class="body-text"><b> ICT 케어센터가 실시간 모니터링, 이상 감지 시 방문 조치</b>·심리상담·119 연계까지 대응.</td>
+            <td class="body-text">SKT AI스피커 '누구' 기반 음악감상·감성대화·치매예방·기억검사·부정발화 분석 등 다기능.</td>
+          </tr>
+          <tr>
+            <td class="svc">스마케어</td>
+            <td class="company">아리아케어코리아</td>
+            <td class="body-text">재가요양기관 프랜차이즈 + 인지훈련, 두 사업부 운영. 헬스케어를 넘어 '라이프케어' 기업 지향.</td>
+            <td class="body-text">가톨릭대 성모병원 뇌건강센터와 공동연구한 의료 근거 기반 콘텐츠.</td>
+            <td class="body-text">5개 인지영역(기억·주의·언어·계산·지각) 훈련, 치매 자가진단.</td>
+          </tr>
+          <tr>
+            <td class="svc">ChinguAI<span>친구AI</span></td>
+            <td class="company">1인 개발 프리시드 스타트업</td>
+            <td class="body-text">아직 매출·인증·유료 파일럿 없음. 2026년 4분기 시드 라운드 클로징 목표.</td>
+            <td class="body-text">개발자 1인이 음성 파이프라인부터 복지사 대시보드·가족앱까지 풀스택 직접 구현. PIPA·AI기본법 대응까지 자체 설계.</td>
+            <td class="body-text">"친구야" 호출로 대화 시작. 18시간 무응답·우려 감정 감지 시 복지사·가족에게 즉시 알림.</td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">로봇 · 스피커 기반</td></tr>
+          <tr>
+            <td class="svc">기가지니 AI케어</td>
+            <td class="company">KT</td>
+            <td class="body-text"><b> AI·빅데이터·클라우드(ABC)에 헬스케어를 더한 'ABCD' 전략. B2G 공급 + 돌봄로봇 유통 병행. </b></td>
+            <td class="body-text">계열 보안업체 텔레캅과 연계된 119 SOS가 핵심 차별점 — 통신사 인프라를 그대로 활용.</td>
+            <td class="body-text">스피커 기반 SOS 호출, 복약알람, 인지 게임, AI 말벗대화.</td>
+          </tr>
+          <tr>
+            <td class="svc">미스터마인드<span>돌봄인형 '초롱이'</span></td>
+            <td class="company">미스터마인드(주)<br>(2017 설립)</td>
+            <td class="body-text">조달청 혁신제품 등록으로 공공조달 확대. 2026년 6월 광주·순천·함평 등 지자체 보급 진행.</td>
+            <td class="body-text">챗GPT-4 + 자체 NLP, 동작감지 센서, 기상청 영향예보 연동 폭염 안내 기능.</td>
+            <td class="body-text">감성대화형 말동무 인형, 정신질환·치매 조기 발견, 날씨 위험 안내.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight">
+      <h3>케어링 포지셔닝 시사점</h3>
+      <ul>
+        <li><b>앱 부재가 구조적 아쉬움.</b> 10곳 중 본인용 앱이 없는 순수 콜형은 AI마음돌봄뿐입니다. 데이터 축적과 재방문(리텐션) 유도 채널이 없습니다.</li>
+        <li><b>가장 가까운 벤치마크는 와플랫·벨루케어.</b> 둘 다 "AI콜 + 앱 리포트" 하이브리드 구조로, AI마음돌봄이 다음 단계로 참고하기 좋은 형태인것 같습니다.</li>
+        <li><b>정량 지표가 설득력을 만든다.</b> 벨루케어의 "생활 리듬 표준편차" 같은 데이터 기반 효과 입증 방식은, 추가안을 제안할 때 근거로 삼을 만한 포맷입니다.</li>
+        <li><b>방문요양 인프라와의 결합이 트렌드.</b> 행복커넥트(케어닥), 아리아케어(자사 재가요양)는 이미 오프라인 돌봄과 AI를 통합 중이다. 케어링도 자사 방문요양 데이터와 AI마음돌봄을 더 밀접히 엮을 여지가 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sec-prototype">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">제안: 보호자 앱 프로토타입</h2>
+      <p class="section-sub">어르신 본인용 앱이 없는 이유(접근성)는 명확하지만, 보호자용 앱을 만들지 않을 이유는 없는 것 같습니다. 온보딩과 대시보드 두 가지 화면으로 구체화했습니다.</p>
+    </div>
+
+    <div class="stage">
+      <div class="frame-block">
+        <span class="frame-label">온보딩</span>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="screen">
+            <div class="app-ui" id="onboarding">
+              <div class="statusbar"><span>오후 7:04</span><span>●●●</span></div>
+              <div class="ob-body" id="ob-slides"></div>
+              <div class="ob-nav">
+                <button class="ob-skip" id="ob-skip">건너뛰기</button>
+                <div class="dots" id="ob-dots"></div>
+                <button class="ob-btn" id="ob-next">다음</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame-block">
+        <span class="frame-label">대시보드</span>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="screen">
+            <div class="app-ui">
+              <div class="statusbar"><span>오후 7:04</span><span>●●●</span></div>
+              <div class="dash">
+                <div class="dash-top">
+                  <div class="avatar">모</div>
+                  <div>
+                    <div class="dash-name">어머니</div>
+                    <div class="dash-sub">최근 통화 · 8분 32초 전</div>
+                  </div>
+                  <div class="status-pill">오늘 평온함</div>
+                </div>
+
+                <div class="card">
+                  <div class="card-head"><span class="card-title">오늘의 통화</span><span class="card-meta">오후 7:04</span></div>
+                  <div class="card-body">반찬 걱정을 이야기하시며 평소와 같은 활기가 느껴졌어요. 다음 방문 때 요양보호사님께 밑반찬 이야기를 전달해두었습니다.</div>
+                  <span class="emo-tag">차분함</span>
+                </div>
+
+                <div class="card chart-wrap">
+                  <div class="card-head"><span class="card-title">최근 14일 생활 리듬</span><span class="card-meta">응답 시각 편차</span></div>
+                  <svg id="rhythm-chart" viewBox="0 0 260 100" width="100%" height="100" style="overflow:visible;"></svg>
+                  <div class="tooltip" id="chart-tooltip"></div>
+                  <div class="chart-caption">평균 대비 <b>3일 전 응답이 47분</b> 늦었어요. 이후 다시 규칙적으로 돌아왔습니다.</div>
+                </div>
+
+                <div class="card">
+                  <div class="card-head"><span class="card-title">리포트 히스토리</span></div>
+                  <div class="hist-row"><span class="hist-date">D-3</span><span class="hist-text">평소보다 늦게 전화를 받으셨지만, 대화는 밝으셨어요.</span></div>
+                  <div class="hist-row"><span class="hist-date">D-6</span><span class="hist-text">화단에 심은 상추 이야기를 오래 하셨습니다.</span></div>
+                  <div class="hist-row"><span class="hist-date">D-9</span><span class="hist-text">허리가 조금 뻐근하다고 하셔서 스트레칭을 권해드렸어요.</span></div>
+                </div>
+
+                <div class="cta-row">
+                  <button class="cta">통화 시간 조정</button>
+                  <button class="cta primary">전체 리포트 보기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note">
+          <div class="note-num">1</div>
+          <div class="note-body">이상 여부는 색으로만 표시하지 않는다<span>초록 점 + "오늘 평온함" 텍스트를 함께 써서, 색 구분이 어려운 사용자도 상태를 읽을 수 있게 했습니다.</span></div>
+        </div>
+        <div class="note">
+          <div class="note-num">2</div>
+          <div class="note-body">"통화 횟수"가 아니라 "리듬"을 보여준다<span>벨루케어의 응답시간 표준편차 지표에서 착안, 단순 로그 대신 규칙성 이탈을 짚어줍니다.</span></div>
+        </div>
+        <div class="note">
+          <div class="note-num">3</div>
+          <div class="note-body">리포트는 요약이지 대체가 아니다<span>케어링이 이미 하고 있는 편지형 리포트의 문장을 그대로 살리고, 앱은 우선 그것을 쌓고 찾기 쉽게 만드는 역할만 합니다.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-impact">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">기대 효과</h2>
+      <p class="section-sub">지금 케어링 내부 데이터를 알 수 없는 만큼, 확정된 수치 대신 가설과 검증 방법을 생각했습니다.</p>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="num">01</span>
+        <h4>리텐션 / 전체 서비스 파이프라인 이탈 방지</h4>
+        <p>리포트가 앱에 쌓이면 보호자가 다시 켜는 이유가 생깁니다. 와플랫의 실증 사용률 98%가 참고 벤치마크입니다.</p>
+      </div>
+      <div class="impact-card">
+        <span class="num">02</span>
+        <h4>방문요양 전환 리드 채널</h4>
+        <p>생활 리듬 이상 알림을 계속 받는 보호자는 방문요양·주간보호 신청으로 넘어갈 심리적 트리거를 얻습니다. 케어링 본업 매출과 직접 연결되는 지점입니다.</p>
+      </div>
+      <div class="impact-card">
+        <span class="num">03</span>
+        <h4>돌봄 공백 조기 발견</h4>
+        <p>벨루케어식 정량 이상탐지를 붙이면 단순 안부전화보다 위기 상황을 더 빨리 잡아낼 가능성이 생깁니다. 케어링의 창업 취지와 맞닿아 있습니다.</p>
+      </div>
+      <div class="impact-card">
+        <span class="num">04</span>
+        <h4>VOC 데이터 축적</h4>
+        <p>리포트 열람률, 알림 클릭률 같은 정량 데이터가 쌓이면 이후 서비스 개선의 근거가 됩니다. 지금은 이 데이터가 부족하다고 추측했습니다.</p>
+      </div>
+    </div>
+
+    <div class="measure-box">
+      <span class="tag">검증 방법 제안</span>
+      <p>현재 베타(약 500명) → 2,000명 확대를 앞둔 시점이 A/B 테스트에 적합합니다. 확대 대상을 <b>절반은 기존 방식(전화 + 문자·카톡 리포트)</b>, <b>절반은 보호자 앱</b>으로 나눠 <b>재방문율·리포트 열람률·방문요양 전환율</b>을 비교하면, 추측이 아닌 데이터로 다음 투자 여부를 판단할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="sec-roadmap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">로드맵</h2>
+      <p class="section-sub">보호자 앱은 끝이 아니라 시작입니다. 현장 방문인력, 모바일 리포트, IoT·로보틱스가 하나로 이어지는 방향으로 확장될 수 있습니다.</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="road-step">
+        <div class="road-dot">1</div>
+        <div class="road-body">
+          <span class="road-phase">단기 · 0~3개월</span>
+          <div class="road-title">보호자 앱 MVP + A/B 검증</div>
+          <div class="road-desc">03 기대 효과에서 제안한 A/B 테스트로 재방문율·전환율을 실측합니다. 이 단계의 산출물은 앱 자체가 아니라 "다음 단계에 투자할 근거"가 됩니다.</div>
+        </div>
+      </div>
+      <div class="road-step">
+        <div class="road-dot">2</div>
+        <div class="road-body">
+          <span class="road-phase">중기 · 3~9개월</span>
+          <div class="road-title">이상탐지 → 방문 트리거 연동</div>
+          <div class="road-desc">생활 리듬 이상이 감지되면 알림에서 끝나지 않고, 담당 요양보호사에게 방문 확인 태스크가 자동 배정되도록 사내 방문 스케줄 시스템과 연결합니다. 여기가 순수 IT 서비스와 갈라지는 지점입니다.</div>
+        </div>
+      </div>
+      <div class="road-step">
+        <div class="road-dot">3</div>
+        <div class="road-body">
+          <span class="road-phase">장기 · 9개월~</span>
+          <div class="road-title">IoT · 로보틱스 연계</div>
+          <div class="road-desc">한샘과의 시니어 가구·IoT 협업, 케어링스테이의 상주 인프라와 결합해 전화(음성) + 앱(리포트) + IoT 센서 + 방문인력이 하나의 데이터 루프로 묶이는 케어 플랫폼으로 확장합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-box">
+      <span class="tag">왜 케어링이 유리한가? </span>
+      <p>요양 도메인은 이상을 <b>탐지</b>하는 것만으로는 부족하고, 실제로 <b>개입</b>해야 위험이 줄어듭니다. 특히 요양 관련 서비스는 서비스가 탐지한 이상이 <b>긴급하고 치명적인 리스크</b>로 이어지는 경우가 많아 <b>사람이 개입</b>을 해야한다고 생각합니다. 클로바 케어콜·벨루케어 같은 순수 IT 서비스는 알림까지만 하고, 그다음은 보호자 개인의 대응력에 맡기는 구조 입니다. 반면 케어링은 방문요양 인력을 <b>본사 직영</b>으로 운영하고 있어, 앱이 감지한 이상 신호를 실제 방문 개입으로 끊김없이 이어갈 수 있습니다. 이 조합은 프랜차이즈 구조인 아리아케어나 협력사 연계형인 행복커넥트도 케어링만큼 타이트하게 갖추기 어렵습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>케어링 지원 준비용 스터디 (비공식) · 2026-07</span>
+    <span>해당 프로젝트는 학습용 프로젝트 입니다. </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var slides = [
+    {
+      icon: '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" stroke="#E14F71" stroke-width="2" opacity="0.25"/><path d="M22 24c0-2 1-3 3-3h4l3 7-3 3c1 5 4 8 9 9l3-3 7 3v4c0 2-1 3-3 3-13 0-23-10-23-23z" fill="#E14F71"/></svg>',
+      title: 'AI가 매일 저녁, 어머니와 대화해요',
+      sub: '요양보호사님이 안 계신 시간에도, 정해진 시간에 전화를 걸어 안부를 확인합니다.'
+    },
+    {
+      icon: '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="44" height="36" rx="4" stroke="#E14F71" stroke-width="2"/><path d="M12 17l20 16 20-16" stroke="#E14F71" stroke-width="2" stroke-linecap="round"/></svg>',
+      title: '통화 후엔 이런 리포트가 도착해요',
+      sub: '',
+      card: {tag:'오늘의 통화', text:'"반찬 걱정에 대해 오래 이야기하셨고, 목소리에 평소와 같은 활기가 느껴졌어요."'}
+    },
+    {
+      icon: '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 10c-8 0-13 6-13 14v9l-4 7h34l-4-7v-9c0-8-5-14-13-14z" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/><path d="M26 46a6 6 0 0012 0" stroke="#C2410C" stroke-width="2"/></svg>',
+      title: '평소와 다른 낌새는 먼저 알려드려요',
+      sub: '응답 시간이 불규칙해지거나 우려되는 표현이 감지되면, 알림으로 바로 확인할 수 있어요.'
+    }
+  ];
+
+  var idx = 0;
+  var slidesEl = document.getElementById('ob-slides');
+  var dotsEl = document.getElementById('ob-dots');
+  var nextBtn = document.getElementById('ob-next');
+  var skipBtn = document.getElementById('ob-skip');
+
+  dotsEl.innerHTML = slides.map(function(_, i){
+    return '<button class="dot' + (i===0?' active':'') + '" data-i="' + i + '"></button>';
+  }).join('');
+
+  function render(){
+    var s = slides[idx];
+    var cardHtml = s.card ? (
+      '<div class="ob-card"><span class="tag">' + s.card.tag + '</span>' + s.card.text + '</div>'
+    ) : '';
+    slidesEl.innerHTML =
+      '<div class="ob-icon">' + s.icon + '</div>' +
+      '<div class="ob-title">' + s.title + '</div>' +
+      (s.sub ? '<div class="ob-sub">' + s.sub + '</div>' : '') +
+      cardHtml;
+
+    Array.prototype.forEach.call(dotsEl.children, function(d, i){
+      d.classList.toggle('active', i === idx);
+    });
+    nextBtn.textContent = idx === slides.length - 1 ? '시작하기' : '다음';
+  }
+
+  dotsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.dot');
+    if(!b) return;
+    idx = parseInt(b.dataset.i, 10);
+    render();
+  });
+  nextBtn.addEventListener('click', function(){
+    idx = (idx + 1) % slides.length;
+    render();
+  });
+  skipBtn.addEventListener('click', function(){
+    idx = slides.length - 1;
+    render();
+  });
+  render();
+
+  var data = [4,-3,6,2,-5,7,3,-2,5,1,47,6,-1,3];
+  var days = data.map(function(_, i){ return -(13 - i); });
+  var svg = document.getElementById('rhythm-chart');
+  var tooltip = document.getElementById('chart-tooltip');
+  var W = 260, H = 100, padL = 6, padR = 6, padT = 10, padB = 18;
+  var min = -10, max = 50;
+  var innerW = W - padL - padR, innerH = H - padT - padB;
+
+  function xAt(i){ return padL + (innerW * i / (data.length - 1)); }
+  function yAt(v){ return padT + innerH * (1 - (v - min) / (max - min)); }
+
+  var gridLines = '';
+  [0, 25, 50].forEach(function(v){
+    var y = yAt(v);
+    gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W-padR) + '" y2="' + y + '" stroke="#F0DFD3" stroke-width="1"/>';
+  });
+
+  var pathD = data.map(function(v, i){
+    return (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1);
+  }).join(' ');
+
+  var anomalyIdx = data.indexOf(47);
+  var circles = data.map(function(v, i){
+    var isAnomaly = i === anomalyIdx;
+    var isLast = i === data.length - 1;
+    var r = isAnomaly ? 4.5 : (isLast ? 3.5 : 2.2);
+    var fill = isAnomaly ? '#C2410C' : '#E14F71';
+    var opacity = (isAnomaly || isLast) ? 1 : 0.55;
+    return '<circle data-i="' + i + '" cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(v).toFixed(1) + '" r="' + r + '" fill="' + fill + '" opacity="' + opacity + '" style="cursor:pointer;"/>';
+  }).join('');
+
+  svg.innerHTML =
+    gridLines +
+    '<path d="' + pathD + '" fill="none" stroke="#E14F71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    circles;
+
+  svg.querySelectorAll('circle').forEach(function(c){
+    c.addEventListener('mouseenter', function(){
+      var i = parseInt(c.dataset.i, 10);
+      var v = data[i];
+      var label = days[i] === 0 ? '오늘' : (days[i] + '일');
+      var vLabel = v >= 0 ? ('+' + v + '분') : (v + '분');
+      tooltip.textContent = label + ' · ' + vLabel;
+      tooltip.style.left = c.getAttribute('cx') + 'px';
+      tooltip.style.top = c.getAttribute('cy') + 'px';
+      tooltip.classList.add('show');
+    });
+    c.addEventListener('mouseleave', function(){ tooltip.classList.remove('show'); });
+  });
+})();
+</script>
